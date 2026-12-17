@@ -338,6 +338,11 @@ else:
 
 st.subheader("Restaurant Locations")
 map_data = filtered.dropna(subset=["Latitude", "Longitude"]).copy()
+map_data = map_data[
+    map_data["Latitude"].between(28, 29.2)
+    & map_data["Longitude"].between(76.7, 77.8)
+]
+hidden_map_count = len(filtered) - len(map_data)
 
 if map_data.empty:
     st.info("No valid latitude and longitude values match the filters.")
@@ -369,3 +374,9 @@ else:
         coloraxis_colorbar={"title": "Dining<br>Rating"},
     )
     st.plotly_chart(fig, width="stretch")
+
+if hidden_map_count > 0:
+    st.caption(
+        f"{hidden_map_count:,} restaurants hidden because of missing or "
+        "out-of-range coordinates."
+    )
